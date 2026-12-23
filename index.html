@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarvis: assistente de voz para Windows</title>
+  <meta name="description" content="Converse por voz ou texto, e o Jarvis abre programas, organiza arquivos e pesquisa no seu PC com Windows.">
+  <meta name="theme-color" content="#04090d">
+  <link rel="icon" href="jarvis.ico">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Jarvis</strong>
+    <nav aria-label="Página"><a href="#instalar">Como instalar</a><a href="#privacidade">Privacidade</a></nav>
+  </header>
+  <main>
+    <section class="abertura">
+      <h1>Fale com o seu PC. Ele faz.</h1>
+      <p>O Jarvis conversa em português, por voz ou texto. Ele abre programas, organiza arquivos, pesquisa na web e lembra do que você contou.</p>
+      <a class="baixar" href="https://github.com/NicolasColetti/jarvis-app/releases/latest/download/Jarvis-Instalador.exe">Baixar para Windows</a>
+      <p class="nota">Grátis, 122 MB. Windows 10 ou 11, 64 bits. Precisa de um plano pago do Claude ou de uma chave de API.</p>
+      <img src="jarvis.jpg" width="2049" height="1152" alt="Tela do Jarvis: menu à esquerda, um holograma em forma de esfera no centro e a conversa à direita, em que ele abriu a Steam e criou uma lista de compras.">
+    </section>
+
+    <section>
+      <h2>O que ele faz</h2>
+      <dl>
+        <div><dt>Conversa por voz</dt><dd>Você fala, ele responde falando. O áudio é entendido no seu próprio PC.</dd></div>
+        <div><dt>Mexe no computador</dt><dd>Abre programas e sites, cria, edita e organiza arquivos, e desfaz a última mudança.</dd></div>
+        <div><dt>Pergunta antes do que é arriscado</dt><dd>Apagar um arquivo ou usar a câmera pede a sua confirmação. Você pode desligar as perguntas, por sua conta e risco.</dd></div>
+        <div><dt>Lembra de você</dt><dd>As anotações ficam em arquivos de texto nos seus Documentos. Dá para ler, editar e apagar.</dd></div>
+        <div><dt>Atualiza sozinho</dt><dd>Quando sai uma versão nova, aparece um botão no canto: reiniciar e atualizar.</dd></div>
+      </dl>
+    </section>
+
+    <section id="instalar">
+      <h2>Como instalar</h2>
+      <ol>
+        <li>
+          <h3>Instale o Claude Code</h3>
+          <p>Ele é a inteligência do Jarvis. Abra o PowerShell, cole a linha abaixo e tecle Enter. Ela vem do <a href="https://code.claude.com/docs/en/setup">guia oficial</a>.</p>
+          <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+        </li>
+        <li>
+          <h3>Entre na sua conta</h3>
+          <p>Feche e abra o PowerShell, escreva <code>claude</code> e siga as instruções. É preciso um plano pago do Claude ou uma chave de API, e o uso conta no seu plano.</p>
+        </li>
+        <li>
+          <h3>Baixe e abra o Jarvis</h3>
+          <p>O Windows pode mostrar "O Windows protegeu o computador", porque o Jarvis ainda não tem assinatura digital paga. Se você baixou desta página, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</p>
+        </li>
+        <li>
+          <h3>Ligue a voz</h3>
+          <p>Clique em <b>Conversar</b>. Na primeira vez, o Jarvis baixa 340 MB com os arquivos da voz.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="privacidade">
+      <h2>Privacidade</h2>
+      <p>O Jarvis não tem servidor próprio e não coleta dados. Os seus pedidos, as anotações que ele usa e o que você pede para ele ler ou ver, como arquivos, e-mails e prints, vão para a Anthropic, pela sua conta do Claude. O áudio da sua voz não sai do PC.</p>
+      <p>Para procurar atualizações, o aplicativo consulta o GitHub.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Projeto independente, sem vínculo com a Anthropic nem com a Marvel. Usa Electron, Three.js, whisper.cpp e Piper.</p>
+  </footer>
+</body>
+</html>
