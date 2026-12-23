@@ -12,14 +12,15 @@
 <body>
   <header class="topo">
     <strong>Jarvis</strong>
-    <nav aria-label="Página"><a href="#instalar">Como instalar</a><a href="#privacidade">Privacidade</a></nav>
+    <nav aria-label="Página"><a href="#instalar">Instalar</a><a href="#android">Android</a><a href="#privacidade">Privacidade</a></nav>
   </header>
   <main>
     <section class="abertura">
       <h1>Fale com o seu PC. Ele faz.</h1>
       <p>O Jarvis conversa em português, por voz ou texto. Ele abre programas, organiza arquivos, pesquisa na web e lembra do que você contou.</p>
       <a class="baixar" href="https://github.com/NicolasColetti/jarvis-app/releases/latest/download/Jarvis-Instalador.exe">Baixar para Windows</a>
-      <p class="nota">Grátis, 122 MB. Windows 10 ou 11, 64 bits. Precisa de um plano pago do Claude ou de uma chave de API.</p>
+      <a class="baixar outra" href="#android">Android (teste)</a>
+      <p class="nota">Grátis. No PC, são 122 MB, para Windows 10 ou 11, 64 bits. Precisa de um plano pago do Claude ou de uma chave de API.</p>
       <img src="jarvis.jpg" width="2049" height="1152" alt="Tela do Jarvis: menu à esquerda, um holograma em forma de esfera no centro e a conversa à direita, em que ele abriu a Steam e criou uma lista de compras.">
     </section>
 
@@ -57,6 +58,27 @@
       </ol>
     </section>
 
+    <section id="android">
+      <h2>Android, versão de teste</h2>
+      <p>Esta é a primeira prova do Jarvis no celular. Ela responde só por texto: a voz, a leitura da tela e o "Hello Jarvis" ainda não estão prontos. O Claude Code não tem versão oficial para Android, então pode não funcionar no seu aparelho.</p>
+      <p><a class="baixar" href="Jarvis-Android-teste.apk" download>Baixar para Android</a></p>
+      <p class="nota">3 MB. Android 10 ou mais novo, 64 bits, com 600 MB livres. Precisa de um plano pago do Claude ou de uma chave de API.</p>
+      <ol>
+        <li>
+          <h3>Abra o arquivo baixado</h3>
+          <p>O Android pede permissão para instalar aplicativos do navegador, porque o Jarvis não está na Play Store. O Play Protect também pode avisar que não conhece o aplicativo.</p>
+        </li>
+        <li>
+          <h3>Baixe o Claude Code</h3>
+          <p>Toque em <b>Baixar</b>. São 165 MB, direto da Anthropic pelo npm; prefira o Wi-Fi.</p>
+        </li>
+        <li>
+          <h3>Entre na sua conta e pergunte</h3>
+          <p>O login acontece na página da Anthropic. O Jarvis não vê a sua senha.</p>
+        </li>
+      </ol>
+    </section>
+
     <section id="privacidade">
       <h2>Privacidade</h2>
       <p>O Jarvis não tem servidor próprio e não coleta dados. Os seus pedidos, as anotações que ele usa e o que você pede para ele ler ou ver, como arquivos, e-mails e prints, vão para a Anthropic, pela sua conta do Claude. O áudio da sua voz não sai do PC.</p>
@@ -64,7 +86,7 @@
     </section>
   </main>
   <footer>
-    <p>Projeto independente, sem vínculo com a Anthropic nem com a Marvel. Usa Electron, Three.js, whisper.cpp e Piper.</p>
+    <p>Projeto independente, sem vínculo com a Anthropic nem com a Marvel. Usa Electron, Three.js, whisper.cpp, Piper e, no Android, musl.</p>
   </footer>
 </body>
 </html>
