@@ -3,90 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jarvis: assistente de voz para Windows</title>
-  <meta name="description" content="Converse por voz ou texto, e o Jarvis abre programas, organiza arquivos e pesquisa no seu PC com Windows.">
+  <title>Jarvis: assistente de voz para Windows e Android</title>
+  <meta name="description" content="Converse em português, por voz ou texto. O Jarvis abre programas, organiza arquivos e pesquisa no PC, e lê a tela e abre rotas no celular.">
   <meta name="theme-color" content="#04090d">
   <link rel="icon" href="jarvis.ico">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-  <header class="topo">
-    <strong>Jarvis</strong>
-    <nav aria-label="Página"><a href="#instalar">Instalar</a><a href="#android">Android</a><a href="#privacidade">Privacidade</a></nav>
+  <header>
+    <a class="marca" href="#inicio">Jarvis</a>
+    <nav aria-label="Página"><a href="#pc">No PC</a><a href="#celular">No celular</a><a href="#instalar">Instalar</a><a href="#privacidade">Privacidade</a></nav>
   </header>
+
   <main>
-    <section class="abertura">
-      <h1>Fale com o seu PC. Ele faz.</h1>
-      <p>O Jarvis conversa em português, por voz ou texto. Ele abre programas, organiza arquivos, pesquisa na web e lembra do que você contou.</p>
-      <a class="baixar" href="https://github.com/NicolasColetti/jarvis-app/releases/latest/download/Jarvis-Instalador.exe">Baixar para Windows</a>
-      <a class="baixar outra" href="#android">Android (teste)</a>
-      <p class="nota">Grátis. No PC, são 122 MB, para Windows 10 ou 11, 64 bits. Precisa de um plano pago do Claude ou de uma chave de API.</p>
-      <img src="jarvis.jpg" width="2049" height="1152" alt="Tela do Jarvis: menu à esquerda, um holograma em forma de esfera no centro e a conversa à direita, em que ele abriu a Steam e criou uma lista de compras.">
+    <section class="abertura" id="inicio">
+      <div>
+        <h1>Fale. O Jarvis faz.</h1>
+        <p>Um assistente que conversa em português e age por você: abre programas e aplicativos, organiza arquivos, pesquisa na web, lê a tela e abre a rota.</p>
+        <div class="botoes">
+          <a class="baixar windows" href="https://github.com/NicolasColetti/jarvis-app/releases/latest/download/Jarvis-Instalador.exe">Baixar para Windows</a>
+          <a class="baixar android" href="Jarvis-Android.apk" download>Baixar para Android</a>
+        </div>
+        <p class="nota">Grátis. Usa a sua conta do Claude: é preciso um plano pago ou uma chave de API.</p>
+      </div>
+      <div class="palco" aria-hidden="true">
+        <canvas id="holograma"></canvas>
+        <svg viewBox="-100 -100 200 200"><circle r="92" stroke-width="3" stroke-dasharray=".3 3.713"/><circle r="97" stroke-width=".4" stroke-dasharray="76.2 76.2" stroke-dashoffset="38.1"/></svg>
+      </div>
     </section>
 
-    <section>
-      <h2>O que ele faz</h2>
-      <dl>
-        <div><dt>Conversa por voz</dt><dd>Você fala, ele responde falando. O áudio é entendido no seu próprio PC.</dd></div>
-        <div><dt>Mexe no computador</dt><dd>Abre programas e sites, cria, edita e organiza arquivos, e desfaz a última mudança.</dd></div>
-        <div><dt>Pergunta antes do que é arriscado</dt><dd>Apagar um arquivo ou usar a câmera pede a sua confirmação. Você pode desligar as perguntas, por sua conta e risco.</dd></div>
-        <div><dt>Lembra de você</dt><dd>As anotações ficam em arquivos de texto nos seus Documentos. Dá para ler, editar e apagar.</dd></div>
-        <div><dt>Atualiza sozinho</dt><dd>Quando sai uma versão nova, aparece um botão no canto: reiniciar e atualizar.</dd></div>
-      </dl>
+    <section id="pc">
+      <h2>No PC, ele mexe no computador</h2>
+      <img class="janela" src="jarvis.jpg" width="2049" height="1152" alt="Tela do Jarvis no Windows: menu à esquerda, um holograma em forma de esfera no centro e a conversa à direita, em que ele abriu a Steam e criou uma lista de compras.">
+      <ul class="pontos">
+        <li><h3>Abre, cria e organiza</h3><p>Programas, sites e arquivos. Se não gostou, ele desfaz a última mudança.</p></li>
+        <li><h3>Conversa por voz</h3><p>Você fala, ele responde falando. O áudio é entendido no próprio PC.</p></li>
+        <li><h3>Pergunta antes do arriscado</h3><p>Apagar um arquivo ou usar a câmera pede confirmação. Dá para desligar as perguntas, por sua conta e risco.</p></li>
+        <li><h3>Atualiza com um clique</h3><p>Quando sai uma versão nova, aparece o botão de reiniciar e atualizar.</p></li>
+      </ul>
+    </section>
+
+    <section id="celular" class="faixa">
+      <div class="lado">
+        <div>
+          <h2>No celular, ele atende por cima de qualquer aplicativo</h2>
+          <p>Diga "Hey Jarvis" e peça. Ele vê o que está na tela e faz o resto.</p>
+          <dl>
+            <div><dt>"Leia a minha tela"</dt><dd>O agente Tela lê e resume o que está aberto.</dd></div>
+            <div><dt>"Pesquisa isso"</dt><dd>O agente Pesquisa busca na web e confere as fontes.</dd></div>
+            <div><dt>"Coloca esse endereço no Maps"</dt><dd>O agente Rotas copia o endereço da tela e abre o caminho no Google Maps ou no Waze.</dd></div>
+            <div><dt>"Me acorda às 7 e meia"</dt><dd>O agente Aplicativos abre aplicativos, cria alarmes e deixa o número pronto para ligar.</dd></div>
+            <div><dt>"Lembre que eu prefiro o Waze"</dt><dd>O agente Memória guarda a nota no seu celular.</dd></div>
+          </dl>
+        </div>
+        <div class="aparelhos">
+          <img src="celular-tela.jpg" width="720" height="1450" loading="lazy" alt="Janela do Jarvis sobre um convite de Natal, resumindo em voz alta o dia, o endereço e o que levar.">
+          <img src="celular.jpg" width="720" height="1450" loading="lazy" alt="Aplicativo do Jarvis no Android: holograma no alto, botão Conversar e a conversa, em que ele abriu uma rota no Google Maps.">
+        </div>
+      </div>
     </section>
 
     <section id="instalar">
       <h2>Como instalar</h2>
-      <ol>
-        <li>
-          <h3>Instale o Claude Code</h3>
-          <p>Ele é a inteligência do Jarvis. Abra o PowerShell, cole a linha abaixo e tecle Enter. Ela vem do <a href="https://code.claude.com/docs/en/setup">guia oficial</a>.</p>
-          <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
-        </li>
-        <li>
-          <h3>Entre na sua conta</h3>
-          <p>Feche e abra o PowerShell, escreva <code>claude</code> e siga as instruções. É preciso um plano pago do Claude ou uma chave de API, e o uso conta no seu plano.</p>
-        </li>
-        <li>
-          <h3>Baixe e abra o Jarvis</h3>
-          <p>O Windows pode mostrar "O Windows protegeu o computador", porque o Jarvis ainda não tem assinatura digital paga. Se você baixou desta página, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</p>
-        </li>
-        <li>
-          <h3>Ligue a voz</h3>
-          <p>Clique em <b>Conversar</b>. Na primeira vez, o Jarvis baixa 340 MB com os arquivos da voz.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section id="android">
-      <h2>Android, versão de teste</h2>
-      <p>Esta é a primeira prova do Jarvis no celular. Ela responde só por texto: a voz, a leitura da tela e o "Hello Jarvis" ainda não estão prontos. O Claude Code não tem versão oficial para Android, então pode não funcionar no seu aparelho.</p>
-      <p><a class="baixar" href="Jarvis-Android-teste.apk" download>Baixar para Android</a></p>
-      <p class="nota">3 MB. Android 10 ou mais novo, 64 bits, com 600 MB livres. Precisa de um plano pago do Claude ou de uma chave de API.</p>
-      <ol>
-        <li>
-          <h3>Abra o arquivo baixado</h3>
-          <p>O Android pede permissão para instalar aplicativos do navegador, porque o Jarvis não está na Play Store. O Play Protect também pode avisar que não conhece o aplicativo.</p>
-        </li>
-        <li>
-          <h3>Baixe o Claude Code</h3>
-          <p>Toque em <b>Baixar</b>. São 165 MB, direto da Anthropic pelo npm; prefira o Wi-Fi.</p>
-        </li>
-        <li>
-          <h3>Entre na sua conta e pergunte</h3>
-          <p>O login acontece na página da Anthropic. O Jarvis não vê a sua senha.</p>
-        </li>
-      </ol>
+      <div class="colunas">
+        <div>
+          <h3 class="sistema">Windows</h3>
+          <p class="nota">Windows 10 ou 11, 64 bits. São 122 MB.</p>
+          <ol>
+            <li><h4>Instale o Claude Code</h4><p>Ele é a inteligência do Jarvis. Abra o PowerShell, cole a linha abaixo e tecle Enter. Ela vem do <a href="https://code.claude.com/docs/en/setup">guia oficial</a>.</p><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre></li>
+            <li><h4>Entre na sua conta</h4><p>Feche e abra o PowerShell, escreva <code>claude</code> e siga as instruções.</p></li>
+            <li><h4>Baixe e abra o Jarvis</h4><p>O Windows pode mostrar "O Windows protegeu o computador", porque o Jarvis ainda não tem assinatura digital paga. Se você baixou desta página, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</p></li>
+            <li><h4>Ligue a voz</h4><p>Clique em <b>Conversar</b>. Na primeira vez, ele baixa 340 MB com os arquivos da voz.</p></li>
+          </ol>
+          <a class="baixar" href="https://github.com/NicolasColetti/jarvis-app/releases/latest/download/Jarvis-Instalador.exe">Baixar para Windows</a>
+        </div>
+        <div>
+          <h3 class="sistema">Android <span>teste</span></h3>
+          <p class="nota">Android 10 ou mais novo, 64 bits, com 600 MB livres. São 4 MB.</p>
+          <ol>
+            <li><h4>Baixe e abra o arquivo</h4><p>O Android pede permissão para instalar pelo navegador, porque o Jarvis não está na Play Store. O Play Protect pode avisar que não conhece o aplicativo.</p></li>
+            <li><h4>Prepare o Jarvis</h4><p>Toque em <b>Baixar</b> para trazer o Claude Code: são 165 MB, direto da Anthropic pelo npm. Prefira o Wi-Fi.</p></li>
+            <li><h4>Conecte a sua conta</h4><p>O login acontece na página da Anthropic, e você volta sozinho. O Jarvis não vê a sua senha.</p></li>
+            <li><h4>Ligue o "Hey Jarvis"</h4><p>No menu, abra <b>Ajustes</b>, toque em <b>Escolher o Jarvis</b> e depois ligue <b>Ouvir o nome dele</b>.</p></li>
+          </ol>
+          <a class="baixar" href="Jarvis-Android.apk" download>Baixar para Android</a>
+          <p class="nota">O Claude Code não tem versão oficial para Android, e o Jarvis foi testado só em um Galaxy A16. Pode não funcionar no seu aparelho. Para atualizar, baixe de novo nesta página.</p>
+        </div>
+      </div>
     </section>
 
     <section id="privacidade">
       <h2>Privacidade</h2>
-      <p>O Jarvis não tem servidor próprio e não coleta dados. Os seus pedidos, as anotações que ele usa e o que você pede para ele ler ou ver, como arquivos, e-mails e prints, vão para a Anthropic, pela sua conta do Claude. O áudio da sua voz não sai do PC.</p>
-      <p>Para procurar atualizações, o aplicativo consulta o GitHub.</p>
+      <div class="colunas">
+        <p>O Jarvis não tem servidor próprio e não coleta dados. Os seus pedidos, as anotações que ele usa e o que você pede para ele ler ou ver, como arquivos, e-mails e a tela, vão para a Anthropic, pela sua conta do Claude.</p>
+        <p>No PC, o áudio da sua voz não sai do computador, e o aplicativo consulta o GitHub para procurar atualizações. No Android, o "Hey Jarvis" é reconhecido no próprio celular, mas o pedido falado passa pelo reconhecimento de voz do aparelho, que pode usar os servidores do Google.</p>
+      </div>
     </section>
   </main>
-  <footer>
-    <p>Projeto independente, sem vínculo com a Anthropic nem com a Marvel. Usa Electron, Three.js, whisper.cpp, Piper e, no Android, musl.</p>
-  </footer>
+
+  <footer><p>Projeto independente, sem vínculo com a Anthropic, o Google nem a Marvel. Usa Electron, Three.js, whisper.cpp, Piper, TensorFlow Lite, microWakeWord, musl e a fonte Fira Mono.</p></footer>
+  <script src="holograma.js"></script>
 </body>
 </html>
